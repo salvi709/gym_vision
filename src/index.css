@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-navy: #17243A;
+  --color-background-light: #F6F7F8;
+  --color-surface-white: #FFFFFF;
+  --color-status-green: #16A36A;
+  --color-status-red: #DC4C4C;
+  --color-status-amber: #E6A23C;
+  --color-dark-monitoring-bg: #111820;
+
+  --color-primary-20: #243147;
+  --color-primary-30: #3A475F;
+  --color-primary-40: #525F77;
+  --color-primary-80: #BAC7E4;
+  --color-primary-95: #ECF0FF;
+
+  --color-success-tint: #E8F7F0;
+  --color-on-success-tint: #005232;
+  --color-success-dark-tint: #0D2E22;
+  --color-on-success-dark-tint: #62DD9E;
+
+  --color-danger-tint: #FDECEC;
+  --color-on-danger-tint: #8E101B;
+  --color-danger-dark-tint: #36181C;
+  --color-on-danger-dark-tint: #FFB3AF;
+
+  --color-warning-tint: #FEF6E7;
+  --color-on-warning-tint: #633F00;
+  --color-warning-dark-tint: #332512;
+  --color-on-warning-dark-tint: #FFB955;
+
+  --color-info-tint: #ECF2FC;
+  --color-on-info-tint: #1E3A5F;
+  --color-info-dark-tint: #18293D;
+  --color-on-info-dark-tint: #9BC0F0;
+
+  --color-light-background: #F6F7F8;
+  --color-light-on-background: #17243A;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #17243A;
+  --color-light-surface-subtle: #F0F2F5;
+  --color-light-on-surface-subtle: #44474D;
+  --color-light-on-surface-muted: #5C5E65;
+  --color-light-primary: #17243A;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-outline: #E1E2EA;
+  --color-light-outline-strong: #C5C6CD;
+
+  --color-dark-background: #111820;
+  --color-dark-on-background: #F4F6F8;
+  --color-dark-surface: #19232D;
+  --color-dark-on-surface: #F4F6F8;
+  --color-dark-surface-elevated: #222E39;
+  --color-dark-on-surface-elevated: #F4F6F8;
+  --color-dark-on-surface-muted: #9AA8B5;
+  --color-dark-primary: #2B3A49;
+  --color-dark-on-primary: #F4F6F8;
+  --color-dark-outline: #2B3744;
+  --color-dark-outline-strong: #3D4E60;
+
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a {
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.animate-scan-line {
+  animation: scanLine 4.5s linear infinite;
+}

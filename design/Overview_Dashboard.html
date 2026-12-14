@@ -1,0 +1,641 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview Dashboard — Moko GymVision</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="40040c058f6e544e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17243A',
+        'background-light': '#F6F7F8',
+        'surface-white': '#FFFFFF',
+        'status-green': '#16A36A',
+        'status-red': '#DC4C4C',
+        'status-amber': '#E6A23C',
+        'dark-monitoring-bg': '#111820',
+        'primary-20': '#243147',
+        'primary-30': '#3A475F',
+        'primary-40': '#525F77',
+        'primary-80': '#BAC7E4',
+        'primary-95': '#ECF0FF',
+        'success-tint': '#E8F7F0',
+        'on-success-tint': '#005232',
+        'success-dark-tint': '#0D2E22',
+        'on-success-dark-tint': '#62DD9E',
+        'danger-tint': '#FDECEC',
+        'on-danger-tint': '#8E101B',
+        'danger-dark-tint': '#36181C',
+        'on-danger-dark-tint': '#FFB3AF',
+        'warning-tint': '#FEF6E7',
+        'on-warning-tint': '#633F00',
+        'warning-dark-tint': '#332512',
+        'on-warning-dark-tint': '#FFB955',
+        'light-background': '#F6F7F8',
+        'light-on-background': '#17243A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17243A',
+        'light-surface-subtle': '#F0F2F5',
+        'light-on-surface-subtle': '#44474D',
+        'light-on-surface-muted': '#5C5E65',
+        'light-primary': '#17243A',
+        'light-on-primary': '#FFFFFF',
+        'light-outline': '#E1E2EA',
+        'light-outline-strong': '#C5C6CD',
+        'dark-background': '#111820',
+        'dark-on-background': '#EAF1FD',
+        'dark-surface': '#17202B',
+        'dark-on-surface': '#EAF1FD',
+        'dark-surface-elevated': '#1E2936',
+        'dark-on-surface-elevated': '#EAF1FD',
+        'dark-on-surface-muted': '#A5ACB7',
+        'dark-primary': '#243147',
+        'dark-on-primary': '#FFFFFF',
+        'dark-outline': '#2A3544',
+        'dark-outline-strong': '#3D4B5E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-light-background text-light-on-background">
+
+    <!-- Left Sidebar -->
+    <aside class="w-[240px] shrink-0 min-h-screen bg-light-surface border-r border-light-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-2xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-md px-sm pt-xs">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2 12C4.8 7.2 8.2 5 12 5C15.8 5 19.2 7.2 22 12C19.2 16.8 15.8 19 12 19C8.2 19 4.8 16.8 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"></circle>
+              <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">Moko GymVision</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">AI Access Control</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="../live-monitoring/LiveMonitoring.html" class="flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Live Monitoring</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-status-green" aria-label="Live"></span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Members</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Memberships</span>
+          </a>
+          <a href="#" class="flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Alerts</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-danger-tint text-on-danger-tint tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Prototype Notice -->
+      <div class="p-md rounded bg-light-surface-subtle border border-light-outline flex flex-col gap-xs">
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-muted" aria-hidden="true">info</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">UI/UX Prototype</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-balance">Simulated CCTV feeds &amp; sample member data.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar -->
+      <header class="h-16 bg-light-surface border-b border-light-outline px-2xl flex items-center justify-between gap-lg shrink-0">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-xs text-light-on-surface-muted">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Moko GymVision</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">/</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Overview</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-tight">Overview Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-lg">
+          <!-- Search Field -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-72">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search members, cameras, or alerts</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-on-surface-muted absolute left-md pointer-events-none">search</span>
+            <input type="search" placeholder="Search members, cameras, alerts..." class="w-full pl-3xl pr-md py-sm rounded border border-light-outline bg-light-surface-subtle text-light-on-surface font-body text-body-sm placeholder:text-light-on-surface-muted focus:outline-none focus:bg-light-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-primary-40">
+          </label>
+
+          <!-- Notification Button -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (4 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface text-light-on-surface border border-light-outline hover:bg-light-surface-subtle transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-red" aria-hidden="true"></span>
+          </button>
+
+          <!-- Manager Profile -->
+          <div class="flex items-center gap-md pl-lg border-l border-light-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-kzJAxDsWMZDWjqgoWyJqGNRQuhkE4Zjj1eKxAqR72jNRmyq6upZMxhd0A-PdnGlP4UJLgz2_LRhgjupu1Uv10PtpVokhRXAp4ut43-53Ii4wT_y99EYAeJOhyteRthpT2TRdFQpSZxCXHNAwIqopW1dZWf34AHp2szCA3euW6WhXAq4A7l9mQXqLiWrOfVMfEeFOF1qitiXNEuYhgIk1qhhVA_X1K_2gVh7Hgl3qHi7VeK_RclF9ww" alt="David Chen" class="w-9 h-9 rounded-full object-cover border border-light-outline" data-stitch-original-src="ff045aff406775d6===../../images/avatar_manager.jpg">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">David Chen</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted leading-tight">Facility Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="p-2xl flex flex-col gap-xl w-full max-w-[1200px] mx-auto">
+
+        <!-- 4 KPI Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-4 gap-xl items-stretch">
+          <!-- Total Members -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface text-light-on-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-muted">Total Members</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-muted" aria-hidden="true">group</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,842</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded bg-success-tint text-on-success-tint tabular-nums">+4.2%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">64 new signups this month</p>
+          </article>
+
+          <!-- Active Memberships -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface text-light-on-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-muted">Active Memberships</h2>
+              <span class="material-symbols-outlined text-title-lg text-status-green" aria-hidden="true">verified_user</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,694</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded bg-success-tint text-on-success-tint tabular-nums">92.0%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Verified for biometric entry</p>
+          </article>
+
+          <!-- Expired Memberships -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface text-light-on-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-muted">Expired Memberships</h2>
+              <span class="material-symbols-outlined text-title-lg text-status-red" aria-hidden="true">gpp_bad</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">148</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded bg-danger-tint text-on-danger-tint tabular-nums">+12 flagged</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">18 detected on floor this week</p>
+          </article>
+
+          <!-- Today's Attendance -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface text-light-on-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-muted">Today&#39;s Attendance</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-muted" aria-hidden="true">directions_run</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">428</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded bg-light-surface-subtle text-light-on-surface-subtle tabular-nums">74 in now</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Peak check-in at 08:30 AM</p>
+          </article>
+        </section>
+
+        <!-- Analytics Section (3-Column Grid) -->
+        <section aria-label="Analytics overview" class="grid grid-cols-12 gap-xl items-stretch">
+
+          <!-- Weekly Attendance Graph -->
+          <article class="col-span-5 h-full bg-light-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <header class="flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Weekly Attendance</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Unique member detections per day</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">3,033 total</span>
+            </header>
+
+            <!-- Bar Chart -->
+            <div class="grid grid-cols-7 gap-sm items-end h-44 pt-md">
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">390</span>
+                <div class="w-full max-w-8 rounded-sm bg-primary-80 h-[62%]"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Mon</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">445</span>
+                <div class="w-full max-w-8 rounded-sm bg-primary-80 h-[72%]"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Tue</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">412</span>
+                <div class="w-full max-w-8 rounded-sm bg-primary-80 h-[66%]"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Wed</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">468</span>
+                <div class="w-full max-w-8 rounded-sm bg-primary-80 h-[78%]"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Thu</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">510</span>
+                <div class="w-full max-w-8 rounded-sm bg-light-primary h-[88%]"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Fri</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">380</span>
+                <div class="w-full max-w-8 rounded-sm bg-primary-80 h-[60%]"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Sat</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">428</span>
+                <div class="w-full max-w-8 rounded-sm bg-status-green h-[70%]"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Sun</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Membership Status Distribution -->
+          <article class="col-span-4 h-full bg-light-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <header class="flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Membership Status</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Current registry distribution</p>
+              </div>
+            </header>
+
+            <div class="flex items-center gap-xl">
+              <!-- Donut SVG -->
+              <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 36 36" class="w-28 h-28 -rotate-90" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="#F0F2F5" stroke-width="4.5"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="#16A36A" stroke-width="4.5" stroke-dasharray="79.2 88" stroke-linecap="butt"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="#DC4C4C" stroke-width="4.5" stroke-dasharray="6.8 88" stroke-dashoffset="-79.2" stroke-linecap="butt"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="#E6A23C" stroke-width="4.5" stroke-dasharray="2.0 88" stroke-dashoffset="-86.0" stroke-linecap="butt"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">92%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Valid</span>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex-1 flex flex-col gap-md">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-status-green" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Active</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">1,694</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-status-red" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Expired</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">148</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-status-amber" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Unverified</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">24</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Membership Activity -->
+          <article class="col-span-3 h-full bg-light-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent Activity</h2>
+            </header>
+
+            <ul class="flex flex-col divide-y divide-light-outline">
+              <li class="py-sm flex items-start justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Elena Rostova</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Renewed Annual Plan</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums shrink-0">10:38 AM</span>
+              </li>
+              <li class="py-sm flex items-start justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Marcus Vance</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-danger-tint">Plan expired (14d)</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums shrink-0">10:42 AM</span>
+              </li>
+              <li class="py-sm flex items-start justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Liam O&#39;Connor</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Face ID enrolled</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums shrink-0">09:55 AM</span>
+              </li>
+              <li class="pt-sm flex items-start justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Priya Patel</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Upgraded to All-Access</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums shrink-0">09:12 AM</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Bottom Section: Recent Alerts & Camera Overview -->
+        <section aria-label="Alerts and cameras" class="grid grid-cols-12 gap-xl items-stretch">
+
+          <!-- Recent Alerts Table -->
+          <article class="col-span-7 h-full bg-light-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+            <header class="flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent Alerts</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Flagged detections requiring front-desk verification</p>
+              </div>
+              <a href="../live-monitoring/LiveMonitoring.html" class="px-md py-xs rounded border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Open Live Feed</span>
+              </a>
+            </header>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-light-outline rounded">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline bg-light-surface-subtle">
+                    <th scope="col" class="px-md py-sm">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Member</span>
+                    </th>
+                    <th scope="col" class="px-md py-sm">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Detection Time</span>
+                    </th>
+                    <th scope="col" class="px-md py-sm">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Camera Location</span>
+                    </th>
+                    <th scope="col" class="px-md py-sm">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Status</span>
+                    </th>
+                    <th scope="col" class="px-md py-sm text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Action</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline">
+                  <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                    <td class="px-sm py-md">
+                      <div class="flex items-center gap-sm min-w-0">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJm6aU5S9_IDVGTbczlu8tdiiPt6no0DojWU9cPWKzzc_ZxDUsprmKUG9ohdtgnXnd5BBFlzmwhabj74uODs58oThsQd3mutgS7EhiylDh57NsiT4GbzsFf8Eo7NXNEMT-ZVbsYBkO0jD3bCtKIeuPEH7Tr6618xpKzllD10bbOMrQ7xbDF7iWoI180ss4NPKUZSBQbZdqGasQzbG0Bk8OjaDZc2Ctfexvvl1kantVPKH77pbJTgIfbf4" alt="Marcus Vance" class="w-7 h-7 rounded-full object-cover shrink-0" data-stitch-original-src="59bd83fae669bbf3===../../images/avatar_member_2.jpg">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Marcus Vance</span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted tabular-nums">10:42:18 AM</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Main Entrance</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-danger-tint text-on-danger-tint">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-red" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Expired</span>
+                      </span>
+                    </td>
+                    <td class="px-sm py-md text-right whitespace-nowrap">
+                      <button type="button" class="text-light-primary hover:underline cursor-pointer">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">View details</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                    <td class="px-sm py-md">
+                      <div class="flex items-center gap-sm min-w-0">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrloIVa2XrXAU5hhDoALcKUwSSNxbVWbOyQBVyr-fR5RJYlKWlUP-_mTW4Fsv80TBOlhi-NUBP81AuVO4uytD7-ijELpUjB4JPV25BwA2a5_-vj13OP_jAPn3skxvFesJ4aD1V5xCo_27ZlxR_1ghQRQMw6bw7M-faJKX-V0WUk_RRLcU_ekBie9k58t1i-VBNIajGdvdUSX_x5wD5KCR9Gh_fDiI0VwHLHsnTZXXDZ2E84RT1_lEQAvk" alt="Unverified Visitor" class="w-7 h-7 rounded-full object-cover shrink-0" data-stitch-original-src="0ea94b0db52146fb===../../images/avatar_member_4.jpg">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Unverified Match</span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted tabular-nums">10:41:05 AM</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Strength Area</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-tint text-on-warning-tint">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-amber" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Unverified</span>
+                      </span>
+                    </td>
+                    <td class="px-sm py-md text-right whitespace-nowrap">
+                      <button type="button" class="text-light-primary hover:underline cursor-pointer">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">View details</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                    <td class="px-sm py-md">
+                      <div class="flex items-center gap-sm min-w-0">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbLc76KutJqWzz1Tu9aPAb5avZaKyAuV6vaOwLWYp0j-J2-_ShZCNBLvP8_6Z27XmrP0vnmSf3fW5S34jyaC088HUBhJy4e_FH6a3qNW8WzULybc51x17eTTTQUWt1hoQTbkS0KUPGmE0s6EZE6aZOzkeRRjegmQ8PhwANpwThkEmyjpxuBeSjykBZ-od0N7p5aj1fFUzzZq5LZYmcG1MkZSokx1EGJOjrnxOuL_joEoPs8gfBuuVYoIc" alt="Hannah Kim" class="w-7 h-7 rounded-full object-cover shrink-0" data-stitch-original-src="3c7b4cc2114a8804===../../images/avatar_member_3.jpg">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Hannah Kim</span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted tabular-nums">10:29:44 AM</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Main Entrance</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-danger-tint text-on-danger-tint">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-red" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Expired</span>
+                      </span>
+                    </td>
+                    <td class="px-sm py-md text-right whitespace-nowrap">
+                      <button type="button" class="text-light-primary hover:underline cursor-pointer">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">View details</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-subtle transition-colors duration-state-change">
+                    <td class="px-sm py-md">
+                      <div class="flex items-center gap-sm min-w-0">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrc5whSPAqqmAeHWVXeVibMaamYDaG6WUz6syjSasdTPzn83dZrtF6Mrv-DtUAFiL9n3eR0WbKP-iUPTAynSPwb6a8mA3avUY6OZnxq5kADq4tKXPqqfz9ZyLdFiveY1VWrgAhojWdBn7Fg9lR8fwDbOzEkexOCrVoNr5utjvv9a81UDfkAdO2Dke871GcqoL1pu21jAoCYmvihJNflfj6_KZYmPQ-vnURQ1OUuColgjeKc_SDJG9yEvI" alt="Elena Rostova" class="w-7 h-7 rounded-full object-cover shrink-0" data-stitch-original-src="c77973ea5b5d3e3f===../../images/avatar_member_1.jpg">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Elena Rostova</span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted tabular-nums">10:18:02 AM</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Cardio Zone</span>
+                    </td>
+                    <td class="px-sm py-md whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-tint text-on-success-tint">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-green" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-sm py-md text-right whitespace-nowrap">
+                      <button type="button" class="text-light-primary hover:underline cursor-pointer">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">View details</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Camera Overview -->
+          <article class="col-span-5 h-full bg-light-surface border border-light-outline rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+            <header class="flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Camera Overview</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Facility CCTV health &amp; previews</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-success-tint text-on-success-tint tabular-nums">3 Connected</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-danger-tint text-on-danger-tint tabular-nums">1 Offline</span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-2 gap-md">
+              <!-- Camera 1 -->
+              <div class="border border-light-outline rounded overflow-hidden bg-light-surface-subtle flex flex-col">
+                <div class="relative aspect-video bg-dark-background">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmM8nF441bKDWQfAnzttovlDsq3BgHBpMG0b9PHU5HitSO0lK-5X6JO27LeregWKv1ZZ5iFgs9qVBv9D0BOZLDu1CLEU0hMIluf2yq66rUH7__iKjJG_iSs6wEE5lJG9ZplHgJaljLiSd9e2_yDUL46sTNi_MUsrPAJN5xZH8mUyiOwU8G_jeUZLBst1bGqhfbj10tY0h49eLPK8ZN8vuljbsF6-rWl8pjLi8ZZzVHfZpF-RtTn-PV2j1I5A" alt="Main Entrance CCTV preview" class="w-full h-full object-cover" data-stitch-original-src="ffaf4b715689b8d5===../../images/cam_main_entrance.jpg">
+                </div>
+                <div class="p-sm flex items-center justify-between gap-xs bg-light-surface">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Main Entrance</span>
+                  <span class="w-2 h-2 rounded-full bg-status-green shrink-0" aria-label="Connected"></span>
+                </div>
+              </div>
+
+              <!-- Camera 2 -->
+              <div class="border border-light-outline rounded overflow-hidden bg-light-surface-subtle flex flex-col">
+                <div class="relative aspect-video bg-dark-background">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbobhJhlvAIOGERINWGD8weISJm-VzbxyXLofsYPld_4ub-hMcb-zxwBhQUTHq4H8WY-1uObVtyE-k1GcQTSkkuVXPD0N95k4uX81Qe5om-di8EzQDXDyYmNd0EZHox5Dx7g2o2ANh45VF5mG7vhCUL7HCj-6bg5j-hRAGyepRjJGexGiVPspaY7tU_g1EFwCscDRUY5pF-AXAby52kE-hqOF6v_U-38m9XfvHnq5fjSgJBKOWzJcZ5vU" alt="Cardio Zone CCTV preview" class="w-full h-full object-cover" data-stitch-original-src="535588ab68e90b5b===../../images/cam_cardio_zone.jpg">
+                </div>
+                <div class="p-sm flex items-center justify-between gap-xs bg-light-surface">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cardio Zone</span>
+                  <span class="w-2 h-2 rounded-full bg-status-green shrink-0" aria-label="Connected"></span>
+                </div>
+              </div>
+
+              <!-- Camera 3 -->
+              <div class="border border-light-outline rounded overflow-hidden bg-light-surface-subtle flex flex-col">
+                <div class="relative aspect-video bg-dark-background">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAl_atesB63b1Ivm-ufT5hqnvuvd6a6BWB7FjMjpZc0qVo1VQmvIpDnQGe5AxPtFTRKjev4YRC_Oj1V0PkUC-X5aoBLI658xRx6-VY2f0Wz8nKT_CnSOIrCYoP-i-kRB-ts_gr_olruLTjJMMGR-spoRRBGXCmvtYB6nibPYgY9ZOUpLu9SGDQzIjLqu3S6YYPyeBLsG3wvNGVmQDrYSYqX9hUqI0b4cu4xsytX2SZ2M-b4sQDZSRsRpvVtgQ" alt="Strength Area CCTV preview" class="w-full h-full object-cover" data-stitch-original-src="4f6064693084c078===../../images/cam_strength_area.jpg">
+                </div>
+                <div class="p-sm flex items-center justify-between gap-xs bg-light-surface">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Strength Area</span>
+                  <span class="w-2 h-2 rounded-full bg-status-green shrink-0" aria-label="Connected"></span>
+                </div>
+              </div>
+
+              <!-- Camera 4 (Disconnected) -->
+              <div class="border border-light-outline rounded overflow-hidden bg-light-surface-subtle flex flex-col">
+                <div class="relative aspect-video bg-dark-background flex items-center justify-center">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9zxR7U89kHH_0Q15o-PGUtuSVFAUjvpR6hIG0-lj-vY_phPV3c9WlsHrti3Sze4mKOrKXaWDtiDCO5UDchbTlq3DvYkvtMtLDeJGXM1I-TNOt899JMHIFCY-6JobCs0GmFVZGGmZTO4O-zvmwGb_w7blM2bwPOK8s1VyBtvbSQVh8tK1etedk-09-uJ2jSag6PRdWYT5Sj6ebjM2JK4MCWkJnBW77MVwA7pUN8Qj_ngcskW3uX7pmhO6v" alt="Free Weights CCTV preview offline" class="w-full h-full object-cover opacity-30" data-stitch-original-src="e8dd202e833f0f72===../../images/cam_free_weights.jpg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded bg-danger-dark-tint text-on-danger-dark-tint absolute">Disconnected</span>
+                </div>
+                <div class="p-sm flex items-center justify-between gap-xs bg-light-surface">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Free Weights</span>
+                  <span class="w-2 h-2 rounded-full bg-status-red shrink-0" aria-label="Disconnected"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

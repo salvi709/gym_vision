@@ -1,0 +1,6 @@
+{
+  "name": "Moko GymVision",
+  "description": "AI-powered gym access control and CCTV monitoring dashboard for tracking memberships, live detections, and facility alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
